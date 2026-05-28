@@ -1,0 +1,1012 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Binary Search Tree Algorithmic Patterns Guide</title>
+<style>
+:root{
+    --bg:#0f172a;
+    --panel:#111827;
+    --panel2:#1e293b;
+    --text:#e2e8f0;
+    --muted:#94a3b8;
+    --border:#334155;
+    --accent:#38bdf8;
+    --green:#22c55e;
+    --yellow:#facc15;
+    --red:#ef4444;
+    --purple:#c084fc;
+    --orange:#fb923c;
+}
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+html{
+    scroll-behavior:smooth;
+}
+body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:Inter,system-ui,sans-serif;
+    line-height:1.6;
+}
+.layout{
+    display:grid;
+    grid-template-columns:300px 1fr;
+    min-height:100vh;
+}
+.sidebar{
+    position:sticky;
+    top:0;
+    height:100vh;
+    overflow:auto;
+    background:#020617;
+    border-right:1px solid var(--border);
+    padding:32px 24px;
+}
+.logo{
+    font-size:24px;
+    font-weight:800;
+    color:var(--accent);
+    margin-bottom:30px;
+}
+.nav-section{
+    margin-bottom:28px;
+}
+.nav-title{
+    color:var(--muted);
+    font-size:13px;
+    text-transform:uppercase;
+    letter-spacing:1px;
+    margin-bottom:10px;
+}
+.sidebar a{
+    display:block;
+    text-decoration:none;
+    color:var(--text);
+    padding:10px 14px;
+    border-radius:10px;
+    margin-bottom:8px;
+    transition:0.2s ease;
+}
+.sidebar a:hover{
+    background:var(--panel2);
+    color:var(--accent);
+}
+.content{
+    padding:48px;
+}
+.hero{
+    margin-bottom:48px;
+}
+.hero h1{
+    font-size:52px;
+    line-height:1.1;
+    margin-bottom:18px;
+}
+.hero p{
+    color:var(--muted);
+    max-width:900px;
+    font-size:18px;
+}
+.pattern{
+    margin-bottom:90px;
+}
+.pattern h2{
+    font-size:38px;
+    margin-bottom:18px;
+    color:var(--accent);
+}
+.pattern h3{
+    margin-top:36px;
+    margin-bottom:16px;
+    font-size:28px;
+}
+.pattern h4{
+    margin-top:28px;
+    margin-bottom:14px;
+    font-size:22px;
+    color:var(--yellow);
+}
+.callout{
+    background:linear-gradient(135deg,#082f49,#0f172a);
+    border:1px solid #0ea5e9;
+    border-left:5px solid var(--accent);
+    border-radius:18px;
+    padding:22px;
+    margin:24px 0;
+}
+.callout-title{
+    color:var(--accent);
+    font-weight:700;
+    margin-bottom:10px;
+    font-size:18px;
+}
+p{
+    margin-bottom:16px;
+}
+ul{
+    margin-left:24px;
+    margin-bottom:20px;
+}
+table{
+    width:100%;
+    border-collapse:collapse;
+    margin:24px 0;
+}
+th{
+    background:var(--panel2);
+    color:var(--accent);
+}
+td,th{
+    border:1px solid var(--border);
+    padding:14px;
+    text-align:left;
+}
+pre{
+    background:#1e293b;
+    padding:24px;
+    overflow:auto;
+    border-radius:18px;
+    border:1px solid var(--border);
+    margin:24px 0;
+}
+code{
+    font-family:Consolas,monospace;
+    font-size:14px;
+}
+.keyword{color:#c084fc;}
+.type{color:#38bdf8;}
+.func{color:#facc15;}
+.comment{color:#64748b;}
+.value{color:#fb923c;}
+.problem{
+    background:rgba(30,41,59,0.45);
+    border:1px solid var(--border);
+    border-radius:18px;
+    padding:28px;
+    margin-top:32px;
+}
+.problem-title{
+    font-size:26px;
+    margin-bottom:18px;
+    color:var(--green);
+}
+.approach{
+    margin-bottom:20px;
+}
+.badge{
+    display:inline-block;
+    padding:6px 12px;
+    background:rgba(56,189,248,0.15);
+    color:var(--accent);
+    border-radius:999px;
+    font-size:13px;
+    margin-bottom:12px;
+}
+@media(max-width:1000px){
+    .layout{
+        grid-template-columns:1fr;
+    }
+    .sidebar{
+        position:relative;
+        height:auto;
+    }
+    .content{
+        padding:24px;
+    }
+    .hero h1{
+        font-size:40px;
+    }
+}
+</style>
+</head>
+<body>
+<div class="layout">
+
+<aside class="sidebar">
+<div class="logo">BST Patterns</div>
+
+<div class="nav-section">
+<div class="nav-title">Patterns</div>
+<a href="#pattern1">1. Inorder Traversal</a>
+<a href="#pattern2">2. Guarded Range Constraints</a>
+<a href="#pattern3">3. State-Guided Pruning</a>
+<a href="#pattern4">4. Two-Way Branch Pruning</a>
+<a href="#pattern5">5. Successor &amp; Predecessor</a>
+<a href="#pattern6">6. Divide &amp; Conquer Balance</a>
+</div>
+
+<div class="nav-section">
+<div class="nav-title">Problems</div>
+<a href="#p11">Kth Smallest</a>
+<a href="#p12">Minimum Difference</a>
+<a href="#p21">Validate BST</a>
+<a href="#p22">Construct from Preorder</a>
+<a href="#p31">Lowest Common Ancestor</a>
+<a href="#p32">Insert into BST</a>
+<a href="#p41">Range Sum</a>
+<a href="#p42">Trim BST</a>
+<a href="#p51">Delete Node</a>
+<a href="#p52">BST Iterator</a>
+<a href="#p61">Sorted Array to BST</a>
+<a href="#p62">Balance BST</a>
+</div>
+</aside>
+
+<main class="content">
+
+<section class="hero">
+<h1>Binary Search Tree Algorithmic Patterns</h1>
+<p>
+This guide is a production-grade reference manual for mastering Binary Search Tree algorithmic patterns.
+Each section demonstrates reusable mental models, optimized traversal strategies, pruning techniques,
+and industrial-quality C++ implementations commonly used in coding interviews and backend systems.
+</p>
+</section>
+
+<section class="pattern" id="pattern1">
+<h2>Pattern 1 — Inorder Traversal (Sorted Sequence)</h2>
+
+<div class="callout">
+<div class="callout-title">Core Concept</div>
+<p>
+The inorder traversal pattern exploits the defining property of BSTs:
+all values in the left subtree are smaller than the root,
+and all values in the right subtree are larger.
+Performing an inorder traversal naturally produces values in sorted order.
+This makes inorder traversal the foundation for ranking problems,
+difference calculations, validation logic, and sorted extraction workflows.
+</p>
+</div>
+
+<h3>Generic Template</h3>
+
+<pre><code>
+<span class="keyword">class</span> <span class="type">Solution</span> {
+<span class="keyword">public</span>:
+
+    <span class="keyword">void</span> <span class="func">inorder</span>(TreeNode* root) {
+        <span class="keyword">if</span>(root == <span class="keyword">nullptr</span>) {
+            <span class="keyword">return</span>;
+        }
+
+        inorder(root-&gt;left);
+
+        <span class="comment">// Process node here</span>
+        cout &lt;&lt; root-&gt;val &lt;&lt; <span class="value">" "</span>;
+
+        inorder(root-&gt;right);
+    }
+};
+</code></pre>
+
+<div class="problem" id="p11">
+<div class="badge">Problem 1.1</div>
+<div class="problem-title">Kth Smallest Element in a BST</div>
+
+<div class="approach">
+<p>
+Use inorder traversal because it visits nodes in ascending order.
+Track a counter while traversing.
+The moment the counter reaches k, record the answer.
+</p>
+</div>
+
+<pre><code>
+<span class="keyword">class</span> <span class="type">Solution</span> {
+<span class="keyword">public</span>:
+
+    <span class="type">int</span> count = <span class="value">0</span>;
+    <span class="type">int</span> answer = <span class="value">0</span>;
+
+    <span class="keyword">void</span> <span class="func">dfs</span>(TreeNode* root, <span class="type">int</span> k) {
+
+        <span class="keyword">if</span>(root == <span class="keyword">nullptr</span>) {
+            <span class="keyword">return</span>;
+        }
+
+        dfs(root-&gt;left, k);
+
+        count++;
+
+        <span class="keyword">if</span>(count == k) {
+            answer = root-&gt;val;
+            <span class="keyword">return</span>;
+        }
+
+        dfs(root-&gt;right, k);
+    }
+
+    <span class="type">int</span> <span class="func">kthSmallest</span>(TreeNode* root, <span class="type">int</span> k) {
+
+        dfs(root, k);
+
+        <span class="keyword">return</span> answer;
+    }
+};
+</code></pre>
+</div>
+
+<div class="problem" id="p12">
+<div class="badge">Problem 1.2</div>
+<div class="problem-title">Minimum Absolute Difference in BST</div>
+
+<div class="approach">
+<p>
+Because inorder traversal produces sorted values,
+the minimum absolute difference must occur between adjacent inorder elements.
+Track the previous visited node and compute differences incrementally.
+</p>
+</div>
+
+<pre><code>
+<span class="keyword">class</span> <span class="type">Solution</span> {
+<span class="keyword">public</span>:
+
+    TreeNode* prev = <span class="keyword">nullptr</span>;
+    <span class="type">int</span> result = INT_MAX;
+
+    <span class="keyword">void</span> <span class="func">inorder</span>(TreeNode* root) {
+
+        <span class="keyword">if</span>(root == <span class="keyword">nullptr</span>) {
+            <span class="keyword">return</span>;
+        }
+
+        inorder(root-&gt;left);
+
+        <span class="keyword">if</span>(prev != <span class="keyword">nullptr</span>) {
+            result = min(result, abs(root-&gt;val - prev-&gt;val));
+        }
+
+        prev = root;
+
+        inorder(root-&gt;right);
+    }
+
+    <span class="type">int</span> <span class="func">getMinimumDifference</span>(TreeNode* root) {
+
+        inorder(root);
+
+        <span class="keyword">return</span> result;
+    }
+};
+</code></pre>
+</div>
+
+</section>
+
+<section class="pattern" id="pattern2">
+<h2>Pattern 2 — Guarded Range Constraints (Validation)</h2>
+
+<div class="callout">
+<div class="callout-title">Core Concept</div>
+<p>
+Every BST node operates inside a legal numeric interval.
+As recursion descends left or right,
+the valid range tightens.
+This pattern is essential for validating BSTs,
+constructing BSTs from traversals,
+and enforcing ordering invariants.
+</p>
+</div>
+
+<h3>Generic Template</h3>
+
+<pre><code>
+<span class="keyword">bool</span> <span class="func">validate</span>(TreeNode* root, <span class="type">long long</span> low, <span class="type">long long</span> high) {
+
+    <span class="keyword">if</span>(root == <span class="keyword">nullptr</span>) {
+        <span class="keyword">return</span> <span class="keyword">true</span>;
+    }
+
+    <span class="keyword">if</span>(root-&gt;val &lt;= low || root-&gt;val &gt;= high) {
+        <span class="keyword">return</span> <span class="keyword">false</span>;
+    }
+
+    <span class="keyword">return</span>
+        validate(root-&gt;left, low, root-&gt;val) &amp;&amp;
+        validate(root-&gt;right, root-&gt;val, high);
+}
+</code></pre>
+
+<div class="problem" id="p21">
+<div class="badge">Problem 2.1</div>
+<div class="problem-title">Validate Binary Search Tree</div>
+
+<div class="approach">
+<p>
+Each node must remain strictly inside its legal interval.
+Left subtree values must remain smaller than the parent.
+Right subtree values must remain larger.
+</p>
+</div>
+
+<pre><code>
+<span class="keyword">class</span> <span class="type">Solution</span> {
+<span class="keyword">public</span>:
+
+    <span class="keyword">bool</span> <span class="func">dfs</span>(TreeNode* root, <span class="type">long long</span> low, <span class="type">long long</span> high) {
+
+        <span class="keyword">if</span>(root == <span class="keyword">nullptr</span>) {
+            <span class="keyword">return</span> <span class="keyword">true</span>;
+        }
+
+        <span class="keyword">if</span>(root-&gt;val &lt;= low || root-&gt;val &gt;= high) {
+            <span class="keyword">return</span> <span class="keyword">false</span>;
+        }
+
+        <span class="keyword">return</span>
+            dfs(root-&gt;left, low, root-&gt;val) &amp;&amp;
+            dfs(root-&gt;right, root-&gt;val, high);
+    }
+
+    <span class="keyword">bool</span> <span class="func">isValidBST</span>(TreeNode* root) {
+
+        <span class="keyword">return</span> dfs(root, LLONG_MIN, LLONG_MAX);
+    }
+};
+</code></pre>
+</div>
+
+<div class="problem" id="p22">
+<div class="badge">Problem 2.2</div>
+<div class="problem-title">Construct BST from Preorder Traversal</div>
+
+<div class="approach">
+<p>
+Preorder traversal always processes root before subtrees.
+Maintain index progression while respecting valid ranges.
+Nodes violating the current range belong elsewhere.
+</p>
+</div>
+
+<pre><code>
+<span class="keyword">class</span> <span class="type">Solution</span> {
+<span class="keyword">public</span>:
+
+    <span class="type">int</span> index = <span class="value">0</span>;
+
+    TreeNode* <span class="func">build</span>(
+        vector&lt;<span class="type">int</span>&gt;&amp; preorder,
+        <span class="type">long long</span> low,
+        <span class="type">long long</span> high
+    ) {
+
+        <span class="keyword">if</span>(index &gt;= preorder.size()) {
+            <span class="keyword">return</span> <span class="keyword">nullptr</span>;
+        }
+
+        <span class="type">int</span> value = preorder[index];
+
+        <span class="keyword">if</span>(value &lt;= low || value &gt;= high) {
+            <span class="keyword">return</span> <span class="keyword">nullptr</span>;
+        }
+
+        index++;
+
+        TreeNode* root = <span class="keyword">new</span> TreeNode(value);
+
+        root-&gt;left = build(preorder, low, value);
+
+        root-&gt;right = build(preorder, value, high);
+
+        <span class="keyword">return</span> root;
+    }
+
+    TreeNode* <span class="func">bstFromPreorder</span>(vector&lt;<span class="type">int</span>&gt;&amp; preorder) {
+
+        <span class="keyword">return</span> build(preorder, LLONG_MIN, LLONG_MAX);
+    }
+};
+</code></pre>
+</div>
+</section>
+
+<section class="pattern" id="pattern3">
+<h2>Pattern 3 — State-Guided Pruning (Lookups)</h2>
+
+<div class="callout">
+<div class="callout-title">Core Concept</div>
+<p>
+BST ordering allows aggressive pruning.
+At every node,
+the current value determines exactly which subtree can possibly contain the answer.
+This eliminates half the search space on average.
+</p>
+</div>
+
+<h3>Generic Template</h3>
+
+<pre><code>
+<span class="keyword">while</span>(root != <span class="keyword">nullptr</span>) {
+
+    <span class="keyword">if</span>(target &lt; root-&gt;val) {
+        root = root-&gt;left;
+    }
+    <span class="keyword">else if</span>(target &gt; root-&gt;val) {
+        root = root-&gt;right;
+    }
+    <span class="keyword">else</span> {
+        <span class="comment">// Found answer</span>
+        <span class="keyword">break</span>;
+    }
+}
+</code></pre>
+
+<div class="problem" id="p31">
+<div class="badge">Problem 3.1</div>
+<div class="problem-title">Lowest Common Ancestor of a BST</div>
+
+<div class="approach">
+<p>
+If both nodes are smaller,
+move left.
+If both are larger,
+move right.
+The split point is the LCA.
+</p>
+</div>
+
+<pre><code>
+<span class="keyword">class</span> <span class="type">Solution</span> {
+<span class="keyword">public</span>:
+
+    TreeNode* <span class="func">lowestCommonAncestor</span>(
+        TreeNode* root,
+        TreeNode* p,
+        TreeNode* q
+    ) {
+
+        <span class="keyword">while</span>(root != <span class="keyword">nullptr</span>) {
+
+            <span class="keyword">if</span>(p-&gt;val &lt; root-&gt;val &amp;&amp; q-&gt;val &lt; root-&gt;val) {
+                root = root-&gt;left;
+            }
+            <span class="keyword">else if</span>(p-&gt;val &gt; root-&gt;val &amp;&amp; q-&gt;val &gt; root-&gt;val) {
+                root = root-&gt;right;
+            }
+            <span class="keyword">else</span> {
+                <span class="keyword">return</span> root;
+            }
+        }
+
+        <span class="keyword">return</span> <span class="keyword">nullptr</span>;
+    }
+};
+</code></pre>
+</div>
+
+<div class="problem" id="p32">
+<div class="badge">Problem 3.2</div>
+<div class="problem-title">Insert into a Binary Search Tree</div>
+
+<div class="approach">
+<p>
+Traverse downward according to BST ordering.
+Insert when a null child position is found.
+</p>
+</div>
+
+<pre><code>
+<span class="keyword">class</span> <span class="type">Solution</span> {
+<span class="keyword">public</span>:
+
+    TreeNode* <span class="func">insertIntoBST</span>(TreeNode* root, <span class="type">int</span> val) {
+
+        <span class="keyword">if</span>(root == <span class="keyword">nullptr</span>) {
+            <span class="keyword">return</span> <span class="keyword">new</span> TreeNode(val);
+        }
+
+        <span class="keyword">if</span>(val &lt; root-&gt;val) {
+            root-&gt;left = insertIntoBST(root-&gt;left, val);
+        }
+        <span class="keyword">else</span> {
+            root-&gt;right = insertIntoBST(root-&gt;right, val);
+        }
+
+        <span class="keyword">return</span> root;
+    }
+};
+</code></pre>
+</div>
+</section>
+
+<section class="pattern" id="pattern4">
+<h2>Pattern 4 — Two-Way Branch Pruning (Range Queries)</h2>
+
+<div class="callout">
+<div class="callout-title">Core Concept</div>
+<p>
+BSTs enable selective traversal.
+Entire subtrees can be skipped when values fall outside the target range.
+This dramatically improves performance for range queries and filtering operations.
+</p>
+</div>
+
+<h3>Generic Template</h3>
+
+<pre><code>
+<span class="keyword">if</span>(root-&gt;val &lt; low) {
+    <span class="keyword">return</span> recurse(root-&gt;right);
+}
+
+<span class="keyword">if</span>(root-&gt;val &gt; high) {
+    <span class="keyword">return</span> recurse(root-&gt;left);
+}
+
+<span class="comment">// Current node is inside range</span>
+</code></pre>
+
+<div class="problem" id="p41">
+<div class="badge">Problem 4.1</div>
+<div class="problem-title">Range Sum of BST</div>
+
+<div class="approach">
+<p>
+Ignore irrelevant subtrees using BST ordering.
+Only traverse branches that can contribute values to the answer.
+</p>
+</div>
+
+<pre><code>
+<span class="keyword">class</span> <span class="type">Solution</span> {
+<span class="keyword">public</span>:
+
+    <span class="type">int</span> <span class="func">rangeSumBST</span>(TreeNode* root, <span class="type">int</span> low, <span class="type">int</span> high) {
+
+        <span class="keyword">if</span>(root == <span class="keyword">nullptr</span>) {
+            <span class="keyword">return</span> <span class="value">0</span>;
+        }
+
+        <span class="keyword">if</span>(root-&gt;val &lt; low) {
+            <span class="keyword">return</span> rangeSumBST(root-&gt;right, low, high);
+        }
+
+        <span class="keyword">if</span>(root-&gt;val &gt; high) {
+            <span class="keyword">return</span> rangeSumBST(root-&gt;left, low, high);
+        }
+
+        <span class="keyword">return</span>
+            root-&gt;val +
+            rangeSumBST(root-&gt;left, low, high) +
+            rangeSumBST(root-&gt;right, low, high);
+    }
+};
+</code></pre>
+</div>
+
+<div class="problem" id="p42">
+<div class="badge">Problem 4.2</div>
+<div class="problem-title">Trim a Binary Search Tree</div>
+
+<div class="approach">
+<p>
+Nodes outside the valid interval are removed entirely.
+BST ordering guarantees that entire subtrees can be discarded safely.
+</p>
+</div>
+
+<pre><code>
+<span class="keyword">class</span> <span class="type">Solution</span> {
+<span class="keyword">public</span>:
+
+    TreeNode* <span class="func">trimBST</span>(TreeNode* root, <span class="type">int</span> low, <span class="type">int</span> high) {
+
+        <span class="keyword">if</span>(root == <span class="keyword">nullptr</span>) {
+            <span class="keyword">return</span> <span class="keyword">nullptr</span>;
+        }
+
+        <span class="keyword">if</span>(root-&gt;val &lt; low) {
+            <span class="keyword">return</span> trimBST(root-&gt;right, low, high);
+        }
+
+        <span class="keyword">if</span>(root-&gt;val &gt; high) {
+            <span class="keyword">return</span> trimBST(root-&gt;left, low, high);
+        }
+
+        root-&gt;left = trimBST(root-&gt;left, low, high);
+
+        root-&gt;right = trimBST(root-&gt;right, low, high);
+
+        <span class="keyword">return</span> root;
+    }
+};
+</code></pre>
+</div>
+</section>
+
+<section class="pattern" id="pattern5">
+<h2>Pattern 5 — Successor &amp; Predecessor Tracking</h2>
+
+<div class="callout">
+<div class="callout-title">Core Concept</div>
+<p>
+BST ordering enables efficient navigation to the next larger
+(successor) or next smaller (predecessor) value.
+This pattern powers deletion logic,
+iterators,
+and sorted streaming systems.
+</p>
+</div>
+
+<h3>Generic Template</h3>
+
+<pre><code>
+TreeNode* <span class="func">findMin</span>(TreeNode* root) {
+
+    <span class="keyword">while</span>(root-&gt;left != <span class="keyword">nullptr</span>) {
+        root = root-&gt;left;
+    }
+
+    <span class="keyword">return</span> root;
+}
+</code></pre>
+
+<div class="problem" id="p51">
+<div class="badge">Problem 5.1</div>
+<div class="problem-title">Delete Node in a BST</div>
+
+<div class="approach">
+<p>
+Deletion has three structural cases:
+leaf,
+single child,
+or two children.
+For two children,
+replace the node with its inorder successor.
+</p>
+</div>
+
+<pre><code>
+<span class="keyword">class</span> <span class="type">Solution</span> {
+<span class="keyword">public</span>:
+
+    TreeNode* <span class="func">findMin</span>(TreeNode* root) {
+
+        <span class="keyword">while</span>(root-&gt;left != <span class="keyword">nullptr</span>) {
+            root = root-&gt;left;
+        }
+
+        <span class="keyword">return</span> root;
+    }
+
+    TreeNode* <span class="func">deleteNode</span>(TreeNode* root, <span class="type">int</span> key) {
+
+        <span class="keyword">if</span>(root == <span class="keyword">nullptr</span>) {
+            <span class="keyword">return</span> <span class="keyword">nullptr</span>;
+        }
+
+        <span class="keyword">if</span>(key &lt; root-&gt;val) {
+            root-&gt;left = deleteNode(root-&gt;left, key);
+        }
+        <span class="keyword">else if</span>(key &gt; root-&gt;val) {
+            root-&gt;right = deleteNode(root-&gt;right, key);
+        }
+        <span class="keyword">else</span> {
+
+            <span class="keyword">if</span>(root-&gt;left == <span class="keyword">nullptr</span>) {
+                TreeNode* temp = root-&gt;right;
+                delete root;
+                <span class="keyword">return</span> temp;
+            }
+
+            <span class="keyword">if</span>(root-&gt;right == <span class="keyword">nullptr</span>) {
+                TreeNode* temp = root-&gt;left;
+                delete root;
+                <span class="keyword">return</span> temp;
+            }
+
+            TreeNode* successor = findMin(root-&gt;right);
+
+            root-&gt;val = successor-&gt;val;
+
+            root-&gt;right =
+                deleteNode(root-&gt;right, successor-&gt;val);
+        }
+
+        <span class="keyword">return</span> root;
+    }
+};
+</code></pre>
+</div>
+
+<div class="problem" id="p52">
+<div class="badge">Problem 5.2</div>
+<div class="problem-title">Binary Search Tree Iterator</div>
+
+<div class="approach">
+<p>
+Simulate inorder traversal lazily using a stack.
+Push all left descendants initially.
+After visiting a node,
+push all left descendants from its right subtree.
+</p>
+</div>
+
+<pre><code>
+<span class="keyword">class</span> <span class="type">BSTIterator</span> {
+<span class="keyword">public</span>:
+
+    stack&lt;TreeNode*&gt; st;
+
+    <span class="keyword">void</span> <span class="func">pushLeft</span>(TreeNode* node) {
+
+        <span class="keyword">while</span>(node != <span class="keyword">nullptr</span>) {
+            st.push(node);
+            node = node-&gt;left;
+        }
+    }
+
+    <span class="func">BSTIterator</span>(TreeNode* root) {
+
+        pushLeft(root);
+    }
+
+    <span class="type">int</span> <span class="func">next</span>() {
+
+        TreeNode* node = st.top();
+
+        st.pop();
+
+        <span class="keyword">if</span>(node-&gt;right != <span class="keyword">nullptr</span>) {
+            pushLeft(node-&gt;right);
+        }
+
+        <span class="keyword">return</span> node-&gt;val;
+    }
+
+    <span class="keyword">bool</span> <span class="func">hasNext</span>() {
+
+        <span class="keyword">return</span> !st.empty();
+    }
+};
+</code></pre>
+</div>
+</section>
+
+<section class="pattern" id="pattern6">
+<h2>Pattern 6 — Middle-Element Divide &amp; Conquer (Tree Balance)</h2>
+
+<div class="callout">
+<div class="callout-title">Core Concept</div>
+<p>
+Balanced BSTs achieve logarithmic performance.
+The optimal strategy is repeatedly selecting the middle element
+as the subtree root.
+This recursively minimizes height and maximizes lookup efficiency.
+</p>
+</div>
+
+<h3>Generic Template</h3>
+
+<pre><code>
+TreeNode* <span class="func">build</span>(vector&lt;<span class="type">int</span>&gt;&amp; nums, <span class="type">int</span> left, <span class="type">int</span> right) {
+
+    <span class="keyword">if</span>(left &gt; right) {
+        <span class="keyword">return</span> <span class="keyword">nullptr</span>;
+    }
+
+    <span class="type">int</span> mid = left + (right - left) / <span class="value">2</span>;
+
+    TreeNode* root = <span class="keyword">new</span> TreeNode(nums[mid]);
+
+    root-&gt;left = build(nums, left, mid - <span class="value">1</span>);
+
+    root-&gt;right = build(nums, mid + <span class="value">1</span>, right);
+
+    <span class="keyword">return</span> root;
+}
+</code></pre>
+
+<div class="problem" id="p61">
+<div class="badge">Problem 6.1</div>
+<div class="problem-title">Convert Sorted Array to Binary Search Tree</div>
+
+<div class="approach">
+<p>
+Choose the middle value as the root.
+Recursively build left and right balanced subtrees.
+</p>
+</div>
+
+<pre><code>
+<span class="keyword">class</span> <span class="type">Solution</span> {
+<span class="keyword">public</span>:
+
+    TreeNode* <span class="func">build</span>(
+        vector&lt;<span class="type">int</span>&gt;&amp; nums,
+        <span class="type">int</span> left,
+        <span class="type">int</span> right
+    ) {
+
+        <span class="keyword">if</span>(left &gt; right) {
+            <span class="keyword">return</span> <span class="keyword">nullptr</span>;
+        }
+
+        <span class="type">int</span> mid = left + (right - left) / <span class="value">2</span>;
+
+        TreeNode* root = <span class="keyword">new</span> TreeNode(nums[mid]);
+
+        root-&gt;left = build(nums, left, mid - <span class="value">1</span>);
+
+        root-&gt;right = build(nums, mid + <span class="value">1</span>, right);
+
+        <span class="keyword">return</span> root;
+    }
+
+    TreeNode* <span class="func">sortedArrayToBST</span>(vector&lt;<span class="type">int</span>&gt;&amp; nums) {
+
+        <span class="keyword">return</span> build(nums, <span class="value">0</span>, nums.size() - <span class="value">1</span>);
+    }
+};
+</code></pre>
+</div>
+
+<div class="problem" id="p62">
+<div class="badge">Problem 6.2</div>
+<div class="problem-title">Balance a Binary Search Tree</div>
+
+<div class="approach">
+<p>
+Extract sorted inorder values,
+then rebuild a perfectly balanced BST using divide and conquer.
+</p>
+</div>
+
+<pre><code>
+<span class="keyword">class</span> <span class="type">Solution</span> {
+<span class="keyword">public</span>:
+
+    vector&lt;<span class="type">int</span>&gt; values;
+
+    <span class="keyword">void</span> <span class="func">inorder</span>(TreeNode* root) {
+
+        <span class="keyword">if</span>(root == <span class="keyword">nullptr</span>) {
+            <span class="keyword">return</span>;
+        }
+
+        inorder(root-&gt;left);
+
+        values.push_back(root-&gt;val);
+
+        inorder(root-&gt;right);
+    }
+
+    TreeNode* <span class="func">build</span>(<span class="type">int</span> left, <span class="type">int</span> right) {
+
+        <span class="keyword">if</span>(left &gt; right) {
+            <span class="keyword">return</span> <span class="keyword">nullptr</span>;
+        }
+
+        <span class="type">int</span> mid = left + (right - left) / <span class="value">2</span>;
+
+        TreeNode* root =
+            <span class="keyword">new</span> TreeNode(values[mid]);
+
+        root-&gt;left = build(left, mid - <span class="value">1</span>);
+
+        root-&gt;right = build(mid + <span class="value">1</span>, right);
+
+        <span class="keyword">return</span> root;
+    }
+
+    TreeNode* <span class="func">balanceBST</span>(TreeNode* root) {
+
+        inorder(root);
+
+        <span class="keyword">return</span> build(<span class="value">0</span>, values.size() - <span class="value">1</span>);
+    }
+};
+</code></pre>
+</div>
+
+</section>
+
+</main>
+</div>
+</body>
+</html>
